@@ -17,15 +17,18 @@ git push -u origin main
 
 ---
 
-## פריסה ב-GitHub Pages (אוטומטית)
+## פריסה ב-GitHub Pages (Deploy from a branch)
 
-הפרויקט כולל קובץ Workflow מוכן (`.github/workflows/deploy-pages.yml`) והגדרת `base: './'` ב-`vite.config.ts` כך שהאתר יעבוד בכל שם מאגר (Repository) בלי צורך בשינוי קוד.
+הפרויקט בנוי כך שתיקיית `docs/` מתעדכנת אוטומטית בכל הרצת `npm run build` ומוכנה לפריסה ישירה מתוך הענף (כולל קובץ `.nojekyll` ונתיבים יחסיים `base: './'`).
 
-1. העלו את הקוד ל-GitHub לענף `main` (או `master`).
+1. העלו את הקוד ל-GitHub לענף `main` (וודאו שתיקיית `docs/` כלולה).
 2. היכנסו במאגר ל-**Settings** ← **Pages**.
-3. תחת **Build and deployment** ← **Source**, בחרו **GitHub Actions**.
-4. לאחר שהפעולה (Action) תסתיים, האתר יהיה זמין בכתובת:
+3. תחת **Build and deployment** ← **Source**, בחרו **Deploy from a branch**.
+4. בחרו בענף **`main`** ובתיקייה **`/docs`**, ולחצו **Save**.
+5. לאחר כדקה האתר יהיה זמין בכתובת:
    `https://<USERNAME>.github.io/<REPO_NAME>/`
+
+> הערה: אם ביצעתם שינויים בקוד בעתיד, הריצו `npm run build` לפני הדחיפה ל-GitHub כדי לעדכן את תיקיית `docs/`.
 
 ---
 

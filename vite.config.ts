@@ -28,6 +28,24 @@ export default defineConfig(() => {
           }
         },
       },
+      // Mirrors dist/ to docs/ with .nojekyll so GitHub Pages "Deploy from a branch"
+      // (main -> /docs) works immediately on push without requiring GitHub Actions.
+      {
+        name: 'sync-docs-for-gh-pages',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const distDir = path.resolve(__dirname, 'dist');
+          const docsDir = path.resolve(__dirname, 'docs');
+          if (fs.existsSync(distDir)) {
+            fs.rmSync(docsDir, {recursive: true, force: true});
+            fs.cpSync(distDir, docsDir, {recursive: true, force: true});
+            fs.writeFileSync(path.join(docsDir, '.nojekyll'), '');
+          }
+        },
+      },
     ],
     resolve: {
       alias: {
