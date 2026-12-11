@@ -1,0 +1,6 @@
+{
+  "name": "סוגיות בעיון – מסכת סוכה (6281)",
+  "description": "אפליקציית לימוד לבגרות בתלמוד מסכת סוכה שאלון 6281, הכוללת את ששת הסוגיות, מקורות, סיכומים ושאלות חזרה אינטראקטיביות.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
