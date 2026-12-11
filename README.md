@@ -19,16 +19,22 @@ git push -u origin main
 
 ## פריסה ב-GitHub Pages (Deploy from a branch)
 
-הפרויקט בנוי כך שתיקיית `docs/` מתעדכנת אוטומטית בכל הרצת `npm run build` ומוכנה לפריסה ישירה מתוך הענף (כולל קובץ `.nojekyll` ונתיבים יחסיים `base: './'`).
+### אפשרות א׳: יצירת ענף `gh-pages` אוטומטית (מומלץ)
+הפרויקט כולל קובץ Workflow (`.github/workflows/gh-pages-branch.yml`) שבונה את האפליקציה אוטומטית ודוחף את האתר הבנוי לענף `gh-pages`.
+1. העלו את הקוד ל-GitHub לענף `main` (וודאו שתיקיית `.github/` כלולה).
+2. המתינו כדקה שהפעולה בלשונית **Actions** תסתיים ותיצור את ענף `gh-pages`.
+3. היכנסו ל-**Settings** ← **Pages**, בחרו **Deploy from a branch**, בחרו בענף **`gh-pages`** ובתיקייה **`/ (root)`**, ולחצו **Save**.
 
-1. העלו את הקוד ל-GitHub לענף `main` (וודאו שתיקיית `docs/` כלולה).
-2. היכנסו במאגר ל-**Settings** ← **Pages**.
-3. תחת **Build and deployment** ← **Source**, בחרו **Deploy from a branch**.
-4. בחרו בענף **`main`** ובתיקייה **`/docs`**, ולחצו **Save**.
-5. לאחר כדקה האתר יהיה זמין בכתובת:
-   `https://<USERNAME>.github.io/<REPO_NAME>/`
-
-> הערה: אם ביצעתם שינויים בקוד בעתיד, הריצו `npm run build` לפני הדחיפה ל-GitHub כדי לעדכן את תיקיית `docs/`.
+### אפשרות ב׳: פריסה ישירה מתיקיית `docs/` בענף `main`
+אם תיקיית `docs/` לא קיימת אצלכם במאגר, הריצו מקומית:
+```bash
+npm install
+npm run build
+git add docs
+git commit -m "Build docs for GitHub Pages"
+git push
+```
+לאחר מכן ב-**Settings** ← **Pages** בחרו **Deploy from a branch** ← **`main`** ← **`/docs`** ← **Save**.
 
 ---
 
